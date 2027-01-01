@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anas — Web Designer & MS Office Specialist</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --whatsapp: #25d366;
+      --facebook: #1877f2;
+      --instagram: #e4405f;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #334155;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      background: var(--surface);
+    }
+    nav a.active { color: var(--accent); }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid #475569;
+      color: var(--text);
+      font-size: 1.25rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Main Pages */
+    main { flex: 1; }
+    .page {
+      display: none;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 5rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.15; margin-bottom: 1rem; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2rem; max-width: 700px; }
+    .sub-heading {
+      margin: 2.75rem 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid #475569; }
+    .btn-wa { background: var(--whatsapp); color: #052e16; }
+    .btn-fb { background: var(--facebook); color: #fff; }
+    .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+
+    /* Home Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 1.5rem 0 2.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.75rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* Profile Picture Card */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .profile-pic {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      overflow: hidden;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-pic img, .profile-pic svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-card h3 { color: var(--text); margin-bottom: 0.25rem; }
+    .profile-card .role { color: var(--accent); font-size: 0.92rem; font-weight: 600; margin-bottom: 1rem; }
+    .profile-note { font-size: 0.8rem; color: var(--muted); }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      text-align: center;
+    }
+    .stat-card .num { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
+    .stat-card .lbl { color: var(--muted); font-size: 0.92rem; margin-top: 0.2rem; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Home Highlight Cards */
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 0.9rem;
+    }
+    .feature-card h3 { margin-bottom: 0.45rem; }
+    .feature-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Visual Gallery / Banner Mockup */
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-img {
+      width: 100%;
+      height: 190px;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #334155;
+      overflow: hidden;
+    }
+    .gallery-img svg { width: 100%; height: 100%; display: block; }
+    .gallery-body { padding: 1.2rem; }
+    .gallery-body h4 { margin-bottom: 0.35rem; font-size: 1.05rem; }
+    .gallery-body p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Code Editor Cards */
+    .code-card {
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .code-header {
+      background: #1e293b;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: "Courier New", monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    .t-tag { color: #38bdf8; }
+    .t-attr { color: #a78bfa; }
+    .t-str { color: #4ade80; }
+    .t-kw { color: #f472b6; }
+
+    /* MS Office Cards */
+    .office-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .office-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .pill-word { background: #1d4ed8; color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+    .pill-excel { background: #15803d; color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+    .pill-ppt { background: #c2410c; color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+
+    .mock-doc {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.82rem;
+    }
+    .mock-doc h4 { color: #1d4ed8; border-bottom: 2px solid #1d4ed8; padding-bottom: 0.3rem; margin-bottom: 0.5rem; }
+    .mock-line { height: 7px; background: #cbd5e1; border-radius: 4px; margin: 0.45rem 0; }
+    .mock-line.short { width: 65%; }
+
+    .mock-excel table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .mock-excel th { background: #15803d; color: #fff; padding: 0.35rem; text-align: left; }
+    .mock-excel td { border: 1px solid #cbd5e1; padding: 0.3rem; }
+    .mini-bars { display: flex; align-items: flex-end; gap: 6px; height: 52px; margin-top: 0.65rem; }
+    .mini-bars div { flex: 1; background: #16a34a; border-radius: 3px 3px 0 0; }
+
+    .mock-slide {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      color: #7c2d12;
+      border-radius: 10px;
+      padding: 1.15rem;
+      border-left: 5px solid #ea580c;
+    }
+    .mock-slide h4 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .mock-slide ul { padding-left: 1.1rem; font-size: 0.82rem; }
+
+    /* Process Steps */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .step-num {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    /* Hire Me & Contact */
+    .service-card, .card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.65rem;
+    }
+    .service-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
+    .service-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.1rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--muted); }
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .social-buttons { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+    .form-msg { margin-top: 1rem; padding: 0.75rem; border-radius: 8px; display: none; font-size: 0.9rem; }
+    .form-msg.success { display: block; background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #16a34a; }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid #334155;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #052e16;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+      z-index: 200;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .contact-grid { grid-template-columns: 1fr; }
+      .menu-btn { display: block; }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        padding: 1rem;
+        border-bottom: 1px solid #334155;
+      }
+      nav ul.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo" onclick="showPage('home')">Anas<span>.</span></a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+      <nav>
+        <ul id="nav-links">
+          <li><a href="#home" data-page="home" class="active">Home</a></li>
+          <li><a href="#experience" data-page="experience">Experience</a></li>
+          <li><a href="#hire" data-page="hire">Hire Me</a></li>
+          <li><a href="#contact" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div>
+          <span class="badge">Available for Projects • 2026</span>
+          <h1>Hi, I'm <span style="color: var(--accent);">Anas</span> — Web Designer & MS Office Specialist</h1>
+          <p>I build clean, modern, mobile-friendly websites using <strong>HTML, CSS, and JavaScript</strong>, and create professional documents, spreadsheets, and presentations using <strong>MS Word, MS Excel, and MS PowerPoint</strong>.</p>
+          <div class="hero-actions">
+            <a href="#hire" class="btn btn-primary" onclick="showPage('hire')">Hire Me</a>
+            <a href="#experience" class="btn btn-outline" onclick="showPage('experience')">View My Experience</a>
+            <a href="https://wa.me/923000000000" target="_blank" class="btn btn-wa">WhatsApp Me</a>
+          </div>
+        </div>
+
+        <!-- PROFILE PICTURE CARD (Apni photo lagane ke liye SVG ko <img src="anas.jpg" alt="Anas"> se replace karein) -->
+        <div class="profile-card">
+          <div class="profile-pic">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anas Profile Illustration">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+              </defs>
+              <rect width="200" height="200" fill="url(#bgGrad)"/>
+              <circle cx="100" cy="76" r="36" fill="#f8fafc"/>
+              <path d="M40 176 C40 132 160 132 160 176 Z" fill="#f8fafc"/>
+              <circle cx="148" cy="148" r="22" fill="#38bdf8"/>
+              <text x="148" y="154" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="800">&lt;/&gt;</text>
+            </svg>
+          </div>
+          <h3>Anas</h3>
+          <p class="role">Web Designer • MS Office</p>
+          <p class="profile-note">Tip: Code mein SVG ki jagah apni photo <code>&lt;img src="anas.jpg"&gt;</code> laga sakte hain.</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num">4+</div>
+          <div class="lbl">Core Digital Skills</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">100%</div>
+          <div class="lbl">Mobile Responsive Design</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">Fast</div>
+          <div class="lbl">On-Time Delivery</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">24/7</div>
+          <div class="lbl">WhatsApp Support</div>
+        </div>
+      </div>
+
+      <!-- What I Do -->
+      <div class="sub-heading">
+        <h2>What I Can Do For You</h2>
+        <a href="#experience" class="btn btn-outline" onclick="showPage('experience')">See Full Showcase →</a>
+      </div>
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="feature-icon">&lt;/&gt;</div>
+          <h3>Web Design</h3>
+          <p>Modern landing pages, portfolios, and clean responsive layouts built with HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">W</div>
+          <h3>MS Word</h3>
+          <p>Professional CVs, reports, letters, assignments, and neat document formatting.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">X</div>
+          <h3>MS Excel</h3>
+          <p>Tables, formulas, data entry sheets, expense trackers, and clear bar/pie charts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">P</div>
+          <h3>MS PowerPoint</h3>
+          <p>Attractive presentations and pitch slide decks for projects, business, or study.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE PAGE ==================== -->
+    <section id="page-experience" class="page">
+      <h2>My Experience & Work Samples</h2>
+      <p class="section-sub">Explore my web design previews, HTML/CSS/JS coding samples, and Microsoft Office work layouts below.</p>
+
+      <!-- Visual Work Gallery (Mockup Pictures) -->
+      <div class="sub-heading">
+        <h3>Visual Project Previews</h3>
+      </div>
+      <div class="grid-3">
+        <!-- Web Design Picture -->
+        <div class="gallery-card">
+          <div class="gallery-img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="#0f172a"/>
+              <rect x="20" y="18" width="360" height="184" rx="10" fill="#1e293b" stroke="#334155"/>
+              <rect x="20" y="18" width="360" height="28" rx="10" fill="#334155"/>
+              <circle cx="38" cy="32" r="5" fill="#ef4444"/>
+              <circle cx="54" cy="32" r="5" fill="#f59e0b"/>
+              <circle cx="70" cy="32" r="5" fill="#22c55e"/>
+              <rect x="40" y="64" width="150" height="18" rx="4" fill="#38bdf8"/>
+              <rect x="40" y="92" width="210" height="10" rx="4" fill="#94a3b8"/>
+              <rect x="40" y="110" width="170" height="10" rx="4" fill="#64748b"/>
+              <rect x="40" y="136" width="90" height="26" rx="6" fill="#38bdf8"/>
+              <rect x="265" y="64" width="95" height="110" rx="8" fill="#0b1120" stroke="#38bdf8"/>
+              <text x="312" y="124" text-anchor="middle" fill="#38bdf8" font-size="22" font-weight="700">&lt;/&gt;</text>
+            </svg>
+          </div>
+          <div class="gallery-body">
+            <h4>Responsive Website Design</h4>
+            <p>Clean UI layouts that look great on both mobile phones and desktop screens.</p>
+          </div>
+        </div>
+
+        <!-- Excel Picture -->
+        <div class="gallery-card">
+          <div class="gallery-img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="#052e16"/>
+              <rect x="24" y="20" width="352" height="180" rx="10" fill="#f8fafc"/>
+              <rect x="24" y="20" width="352" height="32" rx="10" fill="#15803d"/>
+              <text x="42" y="41" fill="#ffffff" font-size="14" font-weight="700">Excel Sales Dashboard</text>
+              <rect x="44" y="70" width="140" height="22" fill="#dcfce7" stroke="#86efac"/>
+              <rect x="44" y="92" width="140" height="22" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="44" y="114" width="140" height="22" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <rect x="44" y="136" width="140" height="22" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="215" y="138" width="26" height="40" rx="3" fill="#22c55e"/>
+              <rect x="252" y="112" width="26" height="66" rx="3" fill="#16a34a"/>
+              <rect x="289" y="124" width="26" height="54" rx="3" fill="#15803d"/>
+              <rect x="326" y="84" width="26" height="94" rx="3" fill="#14532d"/>
+            </svg>
+          </div>
+          <div class="gallery-body">
+            <h4>MS Excel Data & Charts</h4>
+            <p>Automated calculations, organized tables, and easy-to-read visual charts.</p>
+          </div>
+        </div>
+
+        <!-- PowerPoint Picture -->
+        <div class="gallery-card">
+          <div class="gallery-img">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="220" fill="#431407"/>
+              <rect x="24" y="20" width="352" height="180" rx="10" fill="#fff7ed"/>
+              <rect x="24" y="20" width="14" height="180" fill="#ea580c"/>
+              <text x="58" y="66" fill="#7c2d12" font-size="20" font-weight="800">Project Pitch Deck</text>
+              <rect x="58" y="84" width="160" height="8" rx="4" fill="#fdba74"/>
+              <rect x="58" y="102" width="130" height="8" rx="4" fill="#fed7aa"/>
+              <rect x="58" y="120" width="145" height="8" rx="4" fill="#fed7aa"/>
+              <circle cx="300" cy="116" r="46" fill="#ea580c"/>
+              <path d="M300 116 L300 70 A46 46 0 0 1 344 130 Z" fill="#fb923c"/>
+              <text x="300" y="122" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">PPT</text>
+            </svg>
+          </div>
+          <div class="gallery-body">
+            <h4>MS PowerPoint Slides</h4>
+            <p>Modern slide layouts crafted for presentations, seminars, and class projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coding Samples -->
+      <div class="sub-heading">
+        <h3>Web Design Coding Samples (HTML, CSS & JavaScript)</h3>
+      </div>
+      <div class="grid-3">
+        <div class="code-card">
+          <div class="code-header">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>index.html</span>
+          </div>
+<pre><span class="t-tag">&lt;section</span> <span class="t-attr">class</span>=<span class="t-str">"hero"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;h1&gt;</span>Welcome to Anas<span class="t-tag">&lt;/h1&gt;</span>
+  <span class="t-tag">&lt;p&gt;</span>Modern Web Design<span class="t-tag">&lt;/p&gt;</span>
+  <span class="t-tag">&lt;a</span> <span class="t-attr">class</span>=<span class="t-str">"btn"</span><span class="t-tag">&gt;</span>Hire Me<span class="t-tag">&lt;/a&gt;</span>
+<span class="t-tag">&lt;/section&gt;</span></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>style.css</span>
+          </div>
+<pre><span class="t-kw">.hero</span> {
+  <span class="t-attr">display</span>: grid;
+  <span class="t-attr">gap</span>: 2rem;
+  <span class="t-attr">background</span>: <span class="t-str">#0f172a</span>;
+  <span class="t-attr">color</span>: <span class="t-str">#f8fafc</span>;
+  <span class="t-attr">border-radius</span>: 16px;
+}</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>app.js</span>
+          </div>
+<pre><span class="t-kw">function</span> showPage(id) {
+  document.querySelectorAll(<span class="t-str">'.page'</span>)
+    .forEach(p =&gt; p.classList
+    .remove(<span class="t-str">'active'</span>));
+  document.getElementById(<span class="t-str">'page-'</span> + id)
+    .classList.add(<span class="t-str">'active'</span>);
+}</pre>
+        </div>
+      </div>
+
+      <!-- MS Office Mockups -->
+      <div class="sub-heading">
+        <h3>Microsoft Office Document Samples</h3>
+      </div>
+      <div class="grid-3">
+        <div class="office-card">
+          <div class="office-title">
+            <span>CV & Report Formatting</span>
+            <span class="pill-word">MS Word</span>
+          </div>
+          <div class="mock-doc">
+            <h4>PROFESSIONAL RESUME</h4>
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--muted);">Clean business reports, CVs, letters, and formatted assignments.</p>
+        </div>
+
+        <div class="office-card">
+          <div class="office-title">
+            <span>Sales & Data Sheet</span>
+            <span class="pill-excel">MS Excel</span>
+          </div>
+          <div class="mock-doc mock-excel">
+            <table>
+              <tr><th>Month</th><th>Orders</th><th>Status</th></tr>
+              <tr><td>Jan</td><td>42</td><td>Done</td></tr>
+              <tr><td>Feb</td><td>58</td><td>Done</td></tr>
+            </table>
+            <div class="mini-bars">
+              <div style="height: 45%;"></div>
+              <div style="height: 75%;"></div>
+              <div style="height: 60%;"></div>
+              <div style="height: 95%;"></div>
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--muted);">Formulas, tables, dashboards, and automated data charts.</p>
+        </div>
+
+        <div class="office-card">
+          <div class="office-title">
+            <span>Business Slide Deck</span>
+            <span class="pill-ppt">PowerPoint</span>
+          </div>
+          <div class="mock-slide">
+            <h4>Project Proposal 2026</h4>
+            <ul>
+              <li>Modern visual layout</li>
+              <li>Clear charts & icons</li>
+              <li>Smooth slide transitions</li>
+            </ul>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--muted);">Engaging presentations for business pitches, classes, and seminars.</p>
+        </div>
+      </div>
+
+      <!-- How I Work -->
+      <div class="sub-heading">
+        <h3>How I Work</h3>
+      </div>
+      <div class="grid-3">
+        <div class="step-card">
+          <span class="step-num">Step 01</span>
+          <h4>Discuss Your Need</h4>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem;">Share your topic, design idea, or file details on WhatsApp or the Contact page.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 02</span>
+          <h4>Design & Build</h4>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem;">I create a clean, well-structured website, document, sheet, or slide deck.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 03</span>
+          <h4>Review & Deliver</h4>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem;">You check the preview, request any small edits, and receive the final file ready to use.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2.25rem;">
+        <a href="#hire" class="btn btn-primary" onclick="showPage('hire')">Deal / Hire Me for This</a>
+        <a href="https://wa.me/923000000000" target="_blank" class="btn btn-wa">Chat on WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ==================== HIRE ME PAGE ==================== -->
+    <section id="page-hire" class="page">
+      <h2>Hire Me</h2>
+      <p class="section-sub">Fast, reliable, and affordable services tailored to your needs. Choose a service below to get started.</p>
+      <div class="grid-3">
+        <div class="service-card">
+          <h3>Web Design</h3>
+          <p>Portfolio websites, landing pages, and responsive layouts built with HTML, CSS, and JavaScript.</p>
+          <a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Start a Deal</a>
+        </div>
+        <div class="service-card">
+          <h3>MS Word & PowerPoint</h3>
+          <p>Professional CVs, business documents, assignments, and eye-catching slide presentations.</p>
+          <a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Start a Deal</a>
+        </div>
+        <div class="service-card">
+          <h3>MS Excel Solutions</h3>
+          <p>Clean spreadsheets, formulas, profit/expense trackers, and visual data charts.</p>
+          <a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Start a Deal</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <section id="page-contact" class="page">
+      <h2>Contact Anas</h2>
+      <p class="section-sub">Send a message directly or connect on WhatsApp, Facebook, or Instagram to discuss your project.</p>
+      <div class="contact-grid">
+        <div class="card">
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email or Phone</label>
+              <input type="text" id="email" required placeholder="you@example.com or 0300..." />
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" rows="4" required placeholder="Tell me what you need (Web Design, Word, Excel, PowerPoint)..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+            <div id="form-msg" class="form-msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Connect Directly</h3>
+          <p style="color: var(--muted); margin-top: 0.35rem; font-size: 0.95rem;">Replace these placeholder links with your real WhatsApp number and social profiles.</p>
+          <div class="social-buttons">
+            <a href="https://wa.me/923000000000" target="_blank" class="btn btn-wa">WhatsApp Chat</a>
+            <a href="https://facebook.com/yourpage" target="_blank" class="btn btn-fb">Facebook Page</a>
+            <a href="https://instagram.com/yourprofile" target="_blank" class="btn btn-ig">Instagram Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://wa.me/923000000000" target="_blank">WhatsApp</a>
+      <a href="https://facebook.com/yourpage" target="_blank">Facebook</a>
+      <a href="https://instagram.com/yourprofile" target="_blank">Instagram</a>
+    </div>
+    <p>&copy; 2026 Anas. All rights reserved.</p>
+  </footer>
+
+  <a href="https://wa.me/923000000000" target="_blank" class="wa-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">💬</a>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('nav a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === pageId);
+      });
+
+      document.getElementById('nav-links').classList.remove('open');
+      if (window.location.hash !== '#' + pageId) {
+        history.pushState(null, '', '#' + pageId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      showPage(hash);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById('page-' + hash)) {
+        showPage(hash);
+      }
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const msg = document.getElementById('form-msg');
+      msg.className = 'form-msg success';
+      msg.textContent = `Thanks, ${name}! Your message has been received. You can also message Anas directly on WhatsApp for a faster reply.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
